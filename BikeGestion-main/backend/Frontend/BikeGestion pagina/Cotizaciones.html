@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>BikeGestión - Generar Cotización</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-secondary-container": "#b7b5b4",
+                        "tertiary-fixed-dim": "#c8c6c5",
+                        "on-primary-fixed": "#221b00",
+                        "outline": "#999077",
+                        "primary-fixed-dim": "#e9c400",
+                        "surface": "#131313",
+                        "tertiary": "#f8f6f5",
+                        "on-background": "#e5e2e1",
+                        "surface-container-low": "#1c1b1b",
+                        "on-surface": "#e5e2e1",
+                        "on-secondary-fixed-variant": "#474746",
+                        "surface-container-high": "#2a2a2a",
+                        "background": "#131313",
+                        "secondary-container": "#474746",
+                        "surface-variant": "#353534",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "error": "#ffb4ab",
+                        "inverse-surface": "#e5e2e1",
+                        "on-surface-variant": "#d0c6ab",
+                        "on-error": "#690005",
+                        "primary-fixed": "#ffe16d",
+                        "on-tertiary-container": "#5f5f5f",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-on-surface": "#313030",
+                        "on-primary-container": "#705e00",
+                        "outline-variant": "#4d4732",
+                        "on-tertiary": "#303030",
+                        "inverse-primary": "#705d00",
+                        "primary": "#fff6df",
+                        "surface-dim": "#131313",
+                        "error-container": "#93000a",
+                        "surface-container": "#201f1f",
+                        "secondary-fixed": "#e5e2e1",
+                        "surface-tint": "#e9c400",
+                        "on-error-container": "#ffdad6",
+                        "primary-container": "#ffd700",
+                        "surface-container-highest": "#353534",
+                        "on-secondary": "#313030",
+                        "on-primary-fixed-variant": "#544600",
+                        "tertiary-container": "#dcd9d9",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary-fixed-variant": "#474746",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "secondary": "#c8c6c5",
+                        "on-primary": "#3a3000",
+                        "surface-bright": "#393939"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-margin": "24px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "xxl": "48px",
+                        "sm": "8px",
+                        "xl": "32px",
+                        "base": "4px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "numeric-data": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "label-lg": ["14px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "numeric-data": ["16px", { "lineHeight": "1", "letterSpacing": "0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .quote-sheet {
+            background-image: radial-gradient(circle at 2px 2px, rgba(255, 255, 255, 0.02) 1px, transparent 0);
+            background-size: 24px 24px;
+        }
+
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+
+            .print-only {
+                display: block !important;
+            }
+
+            body {
+                background-color: white !important;
+                color: black !important;
+            }
+
+            .quote-sheet {
+                background: white !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+
+            .text-primary {
+                color: black !important;
+            }
+
+            .text-on-surface-variant {
+                color: #555 !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- Sidebar Navigation Shell -->
+    <nav
+        class="w-64 h-screen fixed left-0 top-0 flex flex-col bg-surface-container-lowest border-r border-outline-variant z-50 no-print">
+        <div class="flex flex-col h-full py-xl">
+            <div class="px-md mb-xl">
+                <h1 class="font-headline-sm text-headline-sm italic font-black text-primary uppercase">BikeGestión</h1>
+                <p class="font-label-lg text-label-lg uppercase tracking-wider text-on-surface-variant opacity-70">
+                    Gestión Profesional</p>
+            </div>
+            <div class="flex-grow flex flex-col gap-base">
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">dashboard</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Dashboard</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">inventory_2</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Inventario</span>
+                </a>
+                <a class="text-primary font-bold border-l-4 border-primary bg-surface-container-low px-md py-sm flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">receipt_long</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Ventas/Cotizaciones</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">shopping_cart</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Compras/Proveedores</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">group</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Clientes</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">badge</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Empleados</span>
+                </a>
+                <a class="text-on-surface-variant hover:text-on-surface px-md py-sm transition-colors flex items-center gap-sm"
+                    href="#">
+                    <span class="material-symbols-outlined">assessment</span>
+                    <span class="font-label-lg text-label-lg uppercase tracking-wider">Reportes</span>
+                </a>
+            </div>
+            <div class="px-md mt-auto">
+                <button
+                    class="w-full bg-primary-container text-on-primary font-bold py-md rounded-lg flex items-center justify-center gap-sm hover:brightness-110 transition-all uppercase tracking-widest text-label-lg">
+                    <span class="material-symbols-outlined">add</span>
+                    NUEVA VENTA
+                </button>
+                <div class="mt-xl pt-xl border-t border-outline-variant flex items-center gap-sm">
+                    <img class="w-10 h-10 rounded-full border-2 border-primary-container"
+                        data-alt="A professional portrait of a store manager named Alex Rivera, wearing a premium cycling jersey, set against a blurred background of a high-end bicycle workshop. The lighting is crisp and cinematic, emphasizing authority and expertise."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuABOs7jWaKQFD5e3ZkPBIKNlvBE80tv2L9HCQkXBhzGxM8eP3sybnNjBbhwg-kwmIhNL4Qfb0iEzMoTrvrd5fmxobDRLpsBfKmHy3R2guftSVocpfz1krn1MgMCTrToqgVVagc0CWH6pXsePQrRs5U8LNe_Rhn3tmuR4tBoMaRBJIeIpJu-kbVTkXBd6bLY8vaCPw3YrAf7qrs8wacEoDHVxRQ1tffBqcTwsqPAUJ335zzjErKxAjQjJebxm3KLVjsN4MlKoMaqFDBT" />
+                    <div class="flex-grow">
+                        <p class="font-label-lg text-label-lg text-on-surface">Alex Rivera</p>
+                        <p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Gerente de Tienda</p>
+                    </div>
+                    <button class="text-on-surface-variant hover:text-error transition-colors">
+                        <span class="material-symbols-outlined">logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Main Content Area -->
+    <main class="ml-64 min-h-screen flex flex-col relative pb-32">
+        <!-- Top App Bar -->
+        <header
+            class="h-16 w-full sticky top-0 z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-lg no-print">
+            <div class="flex items-center gap-md">
+                <button class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-xs">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                    <span class="font-label-lg text-label-lg uppercase">Volver al Dashboard</span>
+                </button>
+                <div class="h-6 w-[1px] bg-outline-variant"></div>
+                <div class="flex items-center gap-xs text-on-surface-variant">
+                    <span class="material-symbols-outlined text-sm">location_on</span>
+                    <span class="font-label-md text-label-md uppercase tracking-widest">Tienda Principal Bogota</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-lg">
+                <span class="text-on-surface-variant font-label-md text-label-md">COTIZACIÓN #QT-2024-0892</span>
+                <div class="flex items-center gap-md">
+                    <button
+                        class="text-on-surface-variant font-label-lg text-label-lg hover:text-primary transition-all">INICIAR
+                        SESIÓN</button>
+                    <button
+                        class="bg-primary-container text-on-primary-container font-bold px-lg py-sm rounded-lg text-label-lg hover:brightness-110 transition-transform active:scale-95">REGISTRARSE</button>
+                </div>
+            </div>
+        </header>
+        <!-- Centered Document Preview -->
+        <div class="flex-grow flex items-start justify-center p-xl">
+            <div
+                class="quote-sheet max-w-4xl w-full bg-surface-container-low border border-outline-variant rounded-xl shadow-2xl p-xxl relative">
+                <!-- Quote Header -->
+                <div class="flex justify-between items-start border-b border-outline-variant pb-xl mb-xl">
+                    <div class="space-y-md">
+                        <div class="flex items-center gap-sm">
+                            <span class="material-symbols-outlined text-primary-container text-4xl"
+                                style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+                            <h2
+                                class="font-headline-lg text-headline-lg italic font-black text-on-surface uppercase tracking-tighter">
+                                BikeGestión</h2>
+                        </div>
+                        <div class="text-on-surface-variant font-body-sm text-body-sm max-w-xs">
+                            Calle 100 #15-32, Edificio North Peak<br />
+                            Bogotá, Colombia | NIT: 900.234.567-1<br />
+                            +57 (1) 456-7890 | contacto@bikegestion.pro
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div
+                            class="inline-block bg-primary-container text-on-primary-container font-black px-md py-xs rounded mb-sm text-label-lg uppercase tracking-widest">
+                            COTIZACIÓN</div>
+                        <p class="font-headline-sm text-headline-sm text-on-surface">#QT-2024-0892</p>
+                        <p class="text-on-surface-variant font-label-md text-label-md mt-xs uppercase">Fecha: 14 de
+                            Mayo, 2024</p>
+                        <p class="text-on-surface-variant font-label-md text-label-md uppercase">Validez: 15 días
+                            calendario</p>
+                    </div>
+                </div>
+                <!-- Customer Info -->
+                <div class="grid grid-cols-2 gap-xl mb-xl">
+                    <div class="bg-surface-container-high border border-outline-variant rounded-lg p-md">
+                        <h3 class="font-label-lg text-label-lg text-primary-container uppercase tracking-widest mb-sm">
+                            Detalles del Cliente</h3>
+                        <div class="flex flex-col gap-xs">
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+                                <span class="font-headline-sm text-headline-sm text-on-surface">Julian Alvarez</span>
+                            </div>
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-on-surface-variant text-sm">mail</span>
+                                <span class="font-body-md text-body-md text-on-surface-variant">julian.a@velo.com</span>
+                            </div>
+                            <div class="flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-on-surface-variant text-sm">phone</span>
+                                <span class="font-body-md text-body-md text-on-surface-variant">+57 311 000 2211</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-end text-right pr-md">
+                        <p class="text-on-surface-variant font-label-md text-label-md uppercase mb-xs">Preparado por:
+                        </p>
+                        <p class="font-body-lg text-body-lg text-on-surface font-semibold">Alex Rivera</p>
+                        <p class="text-on-surface-variant font-label-md text-label-md uppercase">Ventas Senior</p>
+                    </div>
+                </div>
+                <!-- Items Table -->
+                <div class="w-full mb-xl">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr
+                                class="border-b border-outline-variant text-on-surface-variant font-label-lg text-label-lg uppercase tracking-wider">
+                                <th class="py-md pl-md">Descripción del Producto</th>
+                                <th class="py-md text-center">Cant.</th>
+                                <th class="py-md text-right">Unitario</th>
+                                <th class="py-md text-right pr-md">Total</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-on-surface font-body-md">
+                            <tr
+                                class="border-b border-outline-variant/30 hover:bg-surface-container-highest transition-colors">
+                                <td class="py-lg pl-md">
+                                    <div class="flex items-center gap-md">
+                                        <div
+                                            class="w-12 h-12 bg-surface rounded border border-outline-variant flex items-center justify-center overflow-hidden">
+                                            <img class="object-cover w-full h-full"
+                                                data-alt="A macro professional photo of a high-performance carbon fiber S-Works Tarmac SL8 bicycle frame, showcasing the intricate weave and sleek aerodynamic lines in a dark, high-contrast studio setting with professional lighting."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfBZG2DkgZrf1RIoRBmajDoiuwuQi6W8ujVK-2cI8RNr-OFofB-AZmsi1An6fKRiVmFWexnHqaxn4TBONKDrlxuqg1wFCzGDYuAibdETYhq4-bKqxm5QhI07nvcaaABwvGzBz8aQAKHlZVWLzgKxzSBEA0l2rDMDE79eVhbOmmdoDBx56_AoURQQgoJBOrGiM5TgvEC-_NZVQIoDfWPwFmdIkRWcYbnLL0-hKIOrKFRV9xp_Dc6HkXSqUmNIiuLZ86Ws_TwF-sYSCG" />
+                                        </div>
+                                        <div>
+                                            <p class="font-headline-sm text-headline-sm">S-Works Tarmac SL8</p>
+                                            <p class="text-body-sm text-on-surface-variant">Juego de Cuadro - Carbono
+                                                Fact 12r</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-lg text-center font-numeric-data text-numeric-data">01</td>
+                                <td class="py-lg text-right font-numeric-data text-numeric-data">$5.200.00</td>
+                                <td class="py-lg text-right pr-md font-numeric-data text-numeric-data">$5.200.00</td>
+                            </tr>
+                            <tr
+                                class="border-b border-outline-variant/30 hover:bg-surface-container-highest transition-colors">
+                                <td class="py-lg pl-md">
+                                    <div class="flex items-center gap-md">
+                                        <div
+                                            class="w-12 h-12 bg-surface rounded border border-outline-variant flex items-center justify-center overflow-hidden">
+                                            <img class="object-cover w-full h-full"
+                                                data-alt="Close-up detail of a Roval Rapide CLX II aerodynamic carbon wheelset. The image captures the deep rim profile and the high-tech hub structure in a moody, technical style consistent with elite cycling engineering."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeNPfH7PkXllLmDtU4xDKf3z7jjk4T5w1araoUkDlxlgEPrF7c_ntjYw_08WwRJ7DT_4wpj0MVLJgOGYnjV0DePPEzkoGBEkGzZkBou2KrqoDMgMdFbs0bbu8DNTFm3W2ipwXtXMKiXIX_RIpq9qAFZ7pspGPXfOqNuy7j1YaH9ehORVDpxRYRrdw8Eq8Svo8sq3xQ_fsASVGy1_65_r3JFg6YY0ylVss-68oiA982xhT08myLnByeXGq4avi6fyYNqdfHyLX6pWDD" />
+                                        </div>
+                                        <div>
+                                            <p class="font-headline-sm text-headline-sm">Roval Rapide CLX II</p>
+                                            <p class="text-body-sm text-on-surface-variant">Juego de Ruedas - Tubeless
+                                                Ready</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-lg text-center font-numeric-data text-numeric-data">01</td>
+                                <td class="py-lg text-right font-numeric-data text-numeric-data">$2.800.00</td>
+                                <td class="py-lg text-right pr-md font-numeric-data text-numeric-data">$2.800.00</td>
+                            </tr>
+                            <tr
+                                class="border-b border-outline-variant/30 hover:bg-surface-container-highest transition-colors">
+                                <td class="py-lg pl-md">
+                                    <div class="flex items-center gap-md">
+                                        <div
+                                            class="w-12 h-12 bg-surface rounded border border-outline-variant flex items-center justify-center overflow-hidden">
+                                            <img class="object-cover w-full h-full"
+                                                data-alt="A technical shot of a professional-grade bike saddle with carbon rails, the Asiento Pro Stealth, photographed top-down on a dark textured background to highlight its ergonomic shape and premium materials."
+                                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNdZFBCzBA6egwLKld__gWXR5RXrmTrCRji6OopAzuY5GZBJ53NoZJwUrOp334x-GiWYanIyZIwPZA3htdegnygVnNF0QQ7xisI0kB5BXVHqUWGMmg5FuTGPDAZxjOGFr0EzFVva8Xd_7WhL5uVvMS3PdBbyugAShw0cMEbiOryP8Pf95ARBu87hQ1hf7wetgzhjU_tm9y8hDIiYALeWMVC3N2FNUtiGvbCWCfjgq0tQEA1M_k9zd7xGduB1h_ApLWmr-ZVm4FqTDd" />
+                                        </div>
+                                        <div>
+                                            <p class="font-headline-sm text-headline-sm">Asiento Pro Stealth</p>
+                                            <p class="text-body-sm text-on-surface-variant">Ergonómico - 142mm Carbon
+                                                Rails</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="py-lg text-center font-numeric-data text-numeric-data">01</td>
+                                <td class="py-lg text-right font-numeric-data text-numeric-data">$189.99</td>
+                                <td class="py-lg text-right pr-md font-numeric-data text-numeric-data">$189.99</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Totals Section -->
+                <div class="flex justify-end gap-xxl border-t border-outline-variant pt-xl">
+                    <div class="w-64 space-y-md">
+                        <div class="flex justify-between items-center text-on-surface-variant font-body-md">
+                            <span>Subtotal</span>
+                            <span class="font-numeric-data text-numeric-data">$8,189.99</span>
+                        </div>
+                        <div class="flex justify-between items-center text-on-surface-variant font-body-md">
+                            <span>IVA (19%)</span>
+                            <span class="font-numeric-data text-numeric-data">$1,556.10</span>
+                        </div>
+                        <div class="h-[2px] bg-primary-container w-full my-sm"></div>
+                        <div class="flex justify-between items-center text-on-surface">
+                            <span class="font-headline-sm text-headline-sm uppercase tracking-tighter">Total
+                                Cotizado</span>
+                            <span class="font-display-lg text-[32px] font-black text-primary-container">$9,746.09</span>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-on-surface-variant text-[10px] uppercase">Precios en Dólares Americanos (USD)
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Terms and Footer -->
+                <div class="mt-xxl border-t border-outline-variant pt-lg text-on-surface-variant">
+                    <h4 class="font-label-lg text-label-lg uppercase mb-sm text-on-surface">Términos y Condiciones</h4>
+                    <ul class="text-[11px] space-y-1 list-disc pl-md opacity-80">
+                        <li>La cotización es válida por 15 días a partir de la fecha de emisión.</li>
+                        <li>Disponibilidad de stock sujeta a cambios al momento de la confirmación del pedido.</li>
+                        <li>Se requiere un anticipo del 50% para pedidos especiales de marcos o ruedas.</li>
+                        <li>Los tiempos de entrega para componentes de carbono varían entre 5 a 10 días hábiles.</li>
+                    </ul>
+                    <div
+                        class="mt-xl flex justify-between items-center text-[10px] uppercase tracking-[0.2em] opacity-40">
+                        <span>GENERADO POR BIKEGESTION PRO V.2.4</span>
+                        <span>SOPORTE@BIKEGESTION.PRO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Floating Action Bar -->
+        <div class="fixed bottom-0 left-64 right-0 p-lg flex justify-center z-50 no-print">
+            <div
+                class="bg-surface-container-high/90 backdrop-blur-xl border border-outline-variant rounded-full px-xl py-md shadow-2xl flex items-center gap-lg">
+                <button
+                    class="flex items-center gap-sm text-on-surface hover:text-primary-container transition-colors group"
+                    onclick="window.print()">
+                    <div
+                        class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary-container transition-colors">
+                        <span class="material-symbols-outlined">print</span>
+                    </div>
+                    <span class="font-label-lg text-label-lg uppercase font-bold">Imprimir</span>
+                </button>
+                <div class="h-8 w-[1px] bg-outline-variant"></div>
+                <button
+                    class="flex items-center gap-sm text-on-surface hover:text-primary-container transition-colors group">
+                    <div
+                        class="w-10 h-10 rounded-full border border-outline-variant flex items-center justify-center group-hover:border-primary-container transition-colors">
+                        <span class="material-symbols-outlined">mail</span>
+                    </div>
+                    <span class="font-label-lg text-label-lg uppercase font-bold">Enviar por Email</span>
+                </button>
+                <div class="h-8 w-[1px] bg-outline-variant"></div>
+                <button
+                    class="bg-primary-container text-on-primary-container hover:brightness-110 active:scale-95 transition-all px-xl py-sm rounded-full flex items-center gap-sm shadow-lg">
+                    <span class="material-symbols-outlined font-black">sync_alt</span>
+                    <span class="font-headline-sm text-label-lg uppercase font-black tracking-widest">Convertir a
+                        Venta</span>
+                </button>
+                <div class="h-8 w-[1px] bg-outline-variant"></div>
+                <button class="text-on-surface-variant hover:text-error transition-colors flex items-center gap-xs">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                    <span class="font-label-md text-label-md uppercase">Anular</span>
+                </button>
+            </div>
+        </div>
+    </main>
+    <script>
+        // Micro-interaction for hover states on quote rows
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('mouseenter', () => {
+                row.style.transform = 'translateX(8px)';
+            });
+            row.addEventListener('mouseleave', () => {
+                row.style.transform = 'translateX(0px)';
+            });
+            row.style.transition = 'transform 0.2s ease-out';
+        });
+
+        // Simple notification simulation for email send
+        const emailBtn = document.querySelector('button:has(span:contains("Enviar por Email"))');
+        if (emailBtn) {
+            emailBtn.addEventListener('click', () => {
+                alert('Iniciando envío de cotización a julian.a@velo.com...');
+            });
+        }
+
+        // Helper to find span by text for the script above (Material Icons usually have text)
+        // Since standard JS doesn't have :contains, we'll just target the button group conceptually
+    </script>
+</body>
+
+</html>
